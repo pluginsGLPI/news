@@ -20,6 +20,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Pages rendered with Twig templates instead of PHP `echo`
 - Make the plugin compatible with the Content Security Policy
 
+### Fixed
+
+- Fix alerts left in a deleted entity: declare their entity relation so it is checked and replaced on entity deletion
+
 ## [1.15.1] - 2026-11-05
 
 ### Added
