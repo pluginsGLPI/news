@@ -143,26 +143,21 @@
         base_option_small
     ) }}
 
-    {{ news_fields.colorField(
-        "background_color",
-        colors,
-        item.fields.background_color,
-        __('Background color', 'news'),
-        base_option_small
-    ) }}
-    {{ news_fields.colorField(
-        "text_color",
-        colors,
-        item.fields.text_color,
-        __('Text color', 'news'),
-        base_option_small
-    ) }}
+    {# Alerts use the GLPI alert style: a single color #}
     {{ news_fields.colorField(
         "emphasis_color",
         colors,
         item.fields.emphasis_color,
-        __('Emphasis color', 'news'),
+        __('Color', 'news'),
         base_option_small
+    ) }}
+    {{ fields.dropdownYesNo(
+        'is_important',
+        item.fields.is_important,
+        __('Important', 'news'),
+        {
+            'helper': __('Important alerts are displayed with a filled background.', 'news'),
+        }|merge(base_option_small)
     ) }}
 
     <div class="hr-text preview-section {{ item.isNewItem() ? "d-none" : "" }}">
@@ -173,88 +168,7 @@
     <div class="alert-preview">
     </div>
 
-    <script>
-        (async function () {
-            const $fields = $(".plugin-news-alert-field");
-
-            const reload_preview = function () {
-                // Show preview section if hidden
-                $('.preview-section').removeClass('d-none');
-
-                // Send tinymce content to the forms textarea
-                tinyMCE.triggerSave();
-
-                $(".alert-preview").load(
-                    "{{ path('/plugins/news/ajax/alert_preview.php') }}",
-                    $fields.find(':input').serialize()
-                );
-            };
-
-            // Debounced function to not spam the backend for changes less than 0.4 seconds appart
-            const reload_preview_debounced = _.debounce(reload_preview, 400, false);
-
-            // Any input or dropdown change on our form
-            let updating_template = false;
-            $fields.find(':input').on('input', function(e) {
-                if (updating_template) {
-                    // Prevent infinite loops as modifying the template will trigger
-                    // an update on others fields
-                    return;
-                }
-
-                if ($(e.target).prop('name') == 'type') {
-                    // Template change
-                    updating_template = true;
-
-                    // Template disabled, stop processing
-                    if ($(e.target).val() == "0") {
-                        updating_template = false;
-                        return;
-                    }
-
-                    // Clear values
-                    $fields.find('input[name="icon"]').prop('checked', false);
-                    $fields.find('input[name="background_color"]').prop('checked', false);
-                    $fields.find('input[name="text_color"]').prop('checked', false);
-                    $fields.find('input[name="emphasis_color"]').prop('checked', false);
-
-                    // Apply template values
-                    switch ($(e.target).val()) {
-                        {% for key, values in templates_values %}
-                            case '{{ key }}':
-                                $fields.find('input[name="icon"][value="{{ values.icon }}"]').prop('checked', true);
-                                $fields.find('input[name="background_color"][value="{{ values.background_color }}"]').prop('checked', true);
-                                $fields.find('input[name="text_color"][value="{{ values.text_color }}"]').prop('checked', true);
-                                $fields.find('input[name="emphasis_color"][value="{{ values.emphasis_color }}"]').prop('checked', true);
-                                break;
-                        {% endfor %}
-                    }
-
-                    updating_template = false;
-                } else if (['icon', 'background_color', 'text_color', 'emphasis_color'].includes($(e.target).prop('name'))) {
-                    // Manual color or icon change, disable templating
-                    $fields.find('select[name=type]').val(0).trigger("change");
-                }
-
-                reload_preview_debounced();
-            });
-
-            // Specific tinymce change detection
-            await new Promise(r => setTimeout(r, 500)); // Wait for all editors to be loaded
-            let i = 0;
-            while (e = tinymce.get(i++)) {
-                e.on('input NodeChange', function(e) {
-                    reload_preview_debounced();
-                });
-            }
-
-
-            {% if not item.isNewItem() %}
-                // If existing alert, load preview immediatly
-                // New alerts will not have a preview until a change is made on any inputs
-                reload_preview();
-            {% endif %}
-        })();
-    </script>
+    <span hidden data-news-preview-url="{{ path('/plugins/news/ajax/alert_preview.php') }}" data-news-templates-values="{{ templates_values|json_encode }}" data-news-load-preview="{{ item.isNewItem() ? '0' : '1' }}"></span>
+    {{ call('Html::script', ['/plugins/news/js/alert_form.js', {'version': constant('PLUGIN_NEWS_VERSION')}, false])|raw }}
 
 {% endblock %}
