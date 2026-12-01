@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GLPI Plugin - News\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 05:39+0000\n"
+"POT-Creation-Date: 2026-12-01 14:09+0000\n"
 "PO-Revision-Date: 2015-09-18 13:33+0000\n"
 "Last-Translator: Rui Melo <viper5000pt@gmail.com>, 2019\n"
 "Language-Team: Portuguese (Portugal) (http://app.transifex.com/teclib/glpi-plugin-news/language/pt_PT/)\n"
@@ -18,11 +18,19 @@ msgstr ""
 "Language: pt_PT\n"
 "Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
 
-#: templates/alert_form.html.twig inc/alert.class.php:113
+#: templates/alerts.html.twig
+msgid "You have hidden alerts valid for current date"
+msgstr "Tem alertas ocultos válidos para a data atual"
+
+#: templates/display_alert.html.twig
+msgid "Show / hide"
+msgstr ""
+
+#: templates/alert_form.html.twig inc/alert.class.php:108
 msgid "Name"
 msgstr "Nome"
 
-#: templates/alert_form.html.twig inc/alert.class.php:203
+#: templates/alert_form.html.twig inc/alert.class.php:198
 msgid "Active"
 msgstr "Ativo"
 
@@ -30,11 +38,11 @@ msgstr "Ativo"
 msgid "Description"
 msgstr "Descrição"
 
-#: templates/alert_form.html.twig inc/alert.class.php:123
+#: templates/alert_form.html.twig inc/alert.class.php:118
 msgid "Visibility start date"
 msgstr "Data de início de visibilidade"
 
-#: templates/alert_form.html.twig inc/alert.class.php:131
+#: templates/alert_form.html.twig inc/alert.class.php:126
 msgid "Visibility end date"
 msgstr "Data de fim de visibilidade"
 
@@ -58,7 +66,7 @@ msgstr "Página de catálogo de serviços"
 msgid "Show on pages"
 msgstr "Mostrar nas páginas"
 
-#: templates/alert_form.html.twig inc/alert.class.php:167
+#: templates/alert_form.html.twig inc/alert.class.php:162
 msgid "Can close alert"
 msgstr "Pode fechar alerta"
 
@@ -83,16 +91,16 @@ msgid "Show dates"
 msgstr "Mostrar datas"
 
 #: templates/alert_form.html.twig
-msgid "Background color"
-msgstr "Cor de fundo"
+msgid "Color"
+msgstr ""
 
 #: templates/alert_form.html.twig
-msgid "Text color"
-msgstr "Cor do texto"
+msgid "Important"
+msgstr ""
 
 #: templates/alert_form.html.twig
-msgid "Emphasis color"
-msgstr "Cor de ênfase"
+msgid "Important alerts are displayed with a filled background."
+msgstr ""
 
 #: templates/alert_form.html.twig
 msgid "Preview"
@@ -103,177 +111,178 @@ msgctxt "button"
 msgid "Save"
 msgstr "Guardar"
 
+#: templates/target_dropdown.html.twig inc/alert_target.class.php:83
+#: inc/alert_target.class.php:131
+msgid "All"
+msgstr "Todos"
+
+#: templates/target_dropdown.html.twig
+msgctxt "button"
+msgid "Add"
+msgstr "Add"
+
+#: templates/alert_targets.html.twig
+msgid "Add a target"
+msgstr "Adicionar um alvo"
+
+#: templates/alert_targets.html.twig
+msgid "Type"
+msgstr "Tipo"
+
+#: templates/alert_targets.html.twig
+msgid "Recipient"
+msgstr "Destinatário"
+
+#: templates/alert_targets.html.twig
+msgctxt "button"
+msgid "Delete permanently"
+msgstr "Delete permanently"
+
 #: templates/components/news_fields_macros.html.twig
 msgid "No icon"
 msgstr "Sem ícone"
 
-#: inc/alert.class.php:89 setup.php:87 front/alert.form.php:111
+#: inc/alert.class.php:84 setup.php:87 front/alert.form.php:111
 #: front/alert.php:34 front/hidden_alerts.php:34 front/hidden_alerts.php:37
 msgid "Alerts"
 msgstr "Alertas"
 
-#: inc/alert.class.php:139
+#: inc/alert.class.php:134
 msgid "Entity"
 msgstr "Entidade"
 
-#: inc/alert.class.php:147
+#: inc/alert.class.php:142
 msgid "Recursive"
 msgstr "Recursivo"
 
-#: inc/alert.class.php:176
+#: inc/alert.class.php:171
 msgid "Show on login page"
 msgstr "Mostrar na página de início de sessão"
 
-#: inc/alert.class.php:185
+#: inc/alert.class.php:180
 msgid "Show on helpdesk page"
 msgstr "Mostrar na página de helpdesk"
 
-#: inc/alert.class.php:194
+#: inc/alert.class.php:189
 msgid "Show on service catalog page"
 msgstr "Mostrar na página de catálogo de serviços"
 
-#: inc/alert.class.php:211
+#: inc/alert.class.php:206
 msgid "Last update"
 msgstr "Última atualização"
 
-#: inc/alert.class.php:220
+#: inc/alert.class.php:215
 msgid "Creation date"
 msgstr "Data de criação"
 
-#: inc/alert.class.php:447
+#: inc/alert.class.php:442
 msgid "Please enter a name."
 msgstr "Por favor introduza um nome."
 
-#: inc/alert.class.php:451
+#: inc/alert.class.php:446
 msgid "The end date must be greater than the start date."
 msgstr "A data de fim deve ser maior que a data de início."
 
-#: inc/alert.class.php:581
-msgid "You have hidden alerts valid for current date"
-msgstr "Tem alertas ocultos válidos para a data atual"
-
-#: inc/alert.class.php:642
+#: inc/alert.class.php:643
 msgid "General"
 msgstr "Geral"
 
-#: inc/alert.class.php:643
+#: inc/alert.class.php:644
 msgid "Information"
 msgstr "Informação"
 
-#: inc/alert.class.php:644
+#: inc/alert.class.php:645
 msgid "Warning"
 msgstr "Aviso"
 
-#: inc/alert.class.php:645
+#: inc/alert.class.php:646
 msgid "Problem"
 msgstr "Problema"
 
-#: inc/alert.class.php:657
+#: inc/alert.class.php:658
 msgid "Small"
 msgstr "Pequeno"
 
-#: inc/alert.class.php:658
+#: inc/alert.class.php:659
 msgid "Medium"
 msgstr "Médio"
 
-#: inc/alert.class.php:659
+#: inc/alert.class.php:660
 msgid "Big"
 msgstr "Grande"
 
-#: inc/alert.class.php:660
+#: inc/alert.class.php:661
 msgid "Max"
 msgstr "Máximo"
 
-#: inc/alert.class.php:672
+#: inc/alert.class.php:673
 msgid "Settings"
 msgstr "Definições"
 
-#: inc/alert.class.php:673
+#: inc/alert.class.php:674
 msgid "Alert circle"
 msgstr "Círculo de alerta"
 
-#: inc/alert.class.php:674
+#: inc/alert.class.php:675
 msgid "Alert triangle"
 msgstr "Triângulo de alerta"
 
-#: inc/alert.class.php:675
+#: inc/alert.class.php:676
 msgid "Alert octagon"
 msgstr "Octógono de alerta"
 
-#: inc/alert.class.php:687
+#: inc/alert.class.php:688
 msgid "Black"
 msgstr "Preto"
 
-#: inc/alert.class.php:688
+#: inc/alert.class.php:689
 msgid "White"
 msgstr "Branco"
 
-#: inc/alert.class.php:689
+#: inc/alert.class.php:690
 msgid "Blue"
 msgstr "Azul"
 
-#: inc/alert.class.php:690
+#: inc/alert.class.php:691
 msgid "Cyan"
 msgstr "Ciano"
 
-#: inc/alert.class.php:691
+#: inc/alert.class.php:692
 msgid "Indigo"
 msgstr "Índigo"
 
-#: inc/alert.class.php:692
+#: inc/alert.class.php:693
 msgid "Purple"
 msgstr "Roxo"
 
-#: inc/alert.class.php:693
+#: inc/alert.class.php:694
 msgid "Pink"
 msgstr "Rosa"
 
-#: inc/alert.class.php:694
+#: inc/alert.class.php:695
 msgid "Red"
 msgstr "Vermelho"
 
-#: inc/alert.class.php:695
+#: inc/alert.class.php:696
 msgid "Orange"
 msgstr "Laranja"
 
-#: inc/alert.class.php:696
+#: inc/alert.class.php:697
 msgid "Yellow"
 msgstr "Amarelo"
 
-#: inc/alert.class.php:697
+#: inc/alert.class.php:698
 msgid "Lime"
 msgstr "Lima"
 
-#: inc/alert_target.class.php:44
+#: inc/alert_target.class.php:41
 msgid "Target"
 msgid_plural "Targets"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: inc/alert_target.class.php:86 inc/alert_target.class.php:180
-#: ajax/targets.php:56
-msgid "All"
-msgstr "Todos"
-
-#: inc/alert_target.class.php:134
-msgid "Add a target"
-msgstr "Adicionar um alvo"
-
-#: inc/alert_target.class.php:162
-msgctxt "button"
-msgid "Delete permanently"
-msgstr "Delete permanently"
-
-#: inc/alert_target.class.php:170
-msgid "Type"
-msgstr "Tipo"
-
-#: inc/alert_target.class.php:171
-msgid "Recipient"
-msgstr "Destinatário"
-
-#: inc/alert_user.class.php:88
+#: inc/alert_user.class.php:83
 msgid "Status"
 msgstr "Estado"
 
@@ -301,8 +310,3 @@ msgstr "%s restaura um item"
 #, php-format
 msgid "%s purges an item"
 msgstr "%s purga um item"
-
-#: ajax/targets.php:61
-msgctxt "button"
-msgid "Add"
-msgstr "Add"
