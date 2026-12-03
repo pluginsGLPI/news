@@ -40,9 +40,9 @@ use User;
 
 class PluginNewsDisplayTest extends DbTestCase
 {
-    private function createAlert(string $name): PluginNewsAlert
+    private function createAlert(string $name, array $fields = []): PluginNewsAlert
     {
-        $alert = $this->createItem(PluginNewsAlert::class, [
+        $alert = $this->createItem(PluginNewsAlert::class, $fields + [
             'name'                   => $name,
             'message'                => 'Alert message',
             'type'                   => PluginNewsAlert::GENERAL,
@@ -92,6 +92,32 @@ class PluginNewsDisplayTest extends DbTestCase
         $this->assertStringStartsWith('<tr><td colspan="2">', trim($output));
         // The container must stay :empty to be hidden by CSS
         $this->assertStringContainsString('<div class="plugin_news_alert-container row align-items-stretch"></div>', $output);
+    }
+
+    private function getLoginAlertsOutput(): string
+    {
+        ob_start();
+        PluginNewsAlert::displayOnLogin();
+
+        return (string) ob_get_clean();
+    }
+
+    public function testLoginOutputIsEmptyWithoutAlert(): void
+    {
+        $this->createAlert('Central only alert');
+
+        $this->assertSame('', trim($this->getLoginAlertsOutput()));
+    }
+
+    public function testLoginAlertIsDisplayed(): void
+    {
+        $this->createAlert('Login alert', ['is_displayed_onlogin' => 1]);
+
+        $output = $this->getLoginAlertsOutput();
+
+        $this->assertStringContainsString('<div class="plugin_news_alert-login">', $output);
+        $this->assertStringContainsString('Login alert', $output);
+        $this->assertStringContainsString('news.js', $output);
     }
 
     public function testCentralAlertIsDisplayedToTargetedProfiles(): void
