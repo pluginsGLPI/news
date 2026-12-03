@@ -323,6 +323,31 @@ class PluginNewsAlertTest extends DbTestCase
         $this->assertStringNotContainsString('disabled', $matches[0]);
     }
 
+    public function testFindAllToNotifyUsesActiveChildEntityByDefault(): void
+    {
+        $this->login('glpi');
+
+        $alert = $this->createItem(PluginNewsAlert::class, [
+            'name'                          => 'Child entity alert',
+            'message'                       => 'Alert in a child entity',
+            'type'                          => 1,
+            'size'                          => 'medium',
+            'icon'                          => 'settings',
+            'is_displayed_onlogin'          => 0,
+            'is_displayed_oncentral'        => 1,
+            'is_displayed_onhelpdesk'       => 1,
+            'is_displayed_onservicecatalog' => 1,
+            'is_active'                     => 1,
+            'is_recursive'                  => 0,
+            'entities_id'                   => getItemByTypeName('Entity', '_test_child_1', true),
+        ]);
+
+        $this->setEntity('_test_child_1', false);
+
+        $alerts_ids = array_column(PluginNewsAlert::findAllToNotify(['show_only_central_alerts' => true]) ?: [], 'id');
+        $this->assertContains($alert->getID(), $alerts_ids);
+    }
+
     public function testUpgradeTurnsColoredCustomAlertsIntoImportantOnes(): void
     {
         /** @var \DBmysql $DB */
