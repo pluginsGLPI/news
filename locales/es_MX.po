@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GLPI Plugin - News\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 14:09+0000\n"
+"POT-Creation-Date: 2026-12-02 19:58+0000\n"
 "PO-Revision-Date: 2015-09-18 13:33+0000\n"
 "Last-Translator: Edwin Elias Alvarez <elias986@yahoo.com>, 2026\n"
 "Language-Team: Spanish (Mexico) (http://app.transifex.com/teclib/glpi-plugin-news/language/es_MX/)\n"
@@ -25,7 +25,7 @@ msgstr "Has ocultado alertas válidas para la fecha actual"
 
 #: templates/display_alert.html.twig
 msgid "Show / hide"
-msgstr ""
+msgstr "Mostrar / ocultar"
 
 #: templates/alert_form.html.twig inc/alert.class.php:108
 msgid "Name"
@@ -93,15 +93,15 @@ msgstr "Mostrar fechas"
 
 #: templates/alert_form.html.twig
 msgid "Color"
-msgstr ""
+msgstr "Color"
 
 #: templates/alert_form.html.twig
 msgid "Important"
-msgstr ""
+msgstr "Importante"
 
 #: templates/alert_form.html.twig
 msgid "Important alerts are displayed with a filled background."
-msgstr ""
+msgstr "Las noticias importantes se muestran con un fondo relleno."
 
 #: templates/alert_form.html.twig
 msgid "Preview"
