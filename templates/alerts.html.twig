@@ -50,7 +50,9 @@
     </div>
 {% endset %}
 
-{% if wrapper == 'central' %}
+{% if wrapper == 'login' and alerts is empty %}
+    {# Empty login wrapper would still reserve its fixed width next to the login form #}
+{% elseif wrapper == 'central' %}
     <tr><td colspan="2">{{ alerts_html }}</td></tr>
 {% elseif wrapper == 'list' %}
     <tr><th colspan="2">{{ alerts_html }}</th></tr>
@@ -61,7 +63,7 @@
     {{ alerts_html }}
 {% endif %}
 
-{% if load_script %}
+{% if load_script and alerts is not empty %}
     {{ call('Html::script', ['/plugins/news/js/news.js'])|raw }}
 {% endif %}
 
