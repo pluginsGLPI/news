@@ -252,7 +252,7 @@ class PluginNewsAlert extends CommonDBTM
         $p['show_hidden_alerts']                = false;
         $p['show_only_helpdesk_alerts']         = false;
         $p['show_only_service_catalog_alerts']  = false;
-        $p['entities_id']                       = false;
+        $p['entities_id']                       = '';
         foreach ($params as $key => $value) {
             $p[$key] = $value;
         }
@@ -543,7 +543,7 @@ class PluginNewsAlert extends CommonDBTM
         $p['show_hidden_alerts']               = false;
         $p['show_only_helpdesk_alerts']        = false;
         $p['show_only_service_catalog_alerts'] = false;
-        $p['entities_id']                      = false;
+        $p['entities_id']                      = '';
         foreach ($params as $key => $value) {
             $p[$key] = $value;
         }
@@ -744,7 +744,7 @@ class PluginNewsAlert extends CommonDBTM
         ) {
             $item        = $params['item'];
             $itemtype    = get_class($item);
-            $entities_id = $params['item']->fields['entities_id'] ?? false; // false to use current entity
+            $entities_id = $params['item']->fields['entities_id'] ?? ''; // '' to use current entities
             self::displayAlerts(['show_only_helpdesk_alerts' => true,
                 'show_hidden_alerts'                         => false,
                 'entities_id'                                => $entities_id,

@@ -20,6 +20,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Pages rendered with Twig templates instead of PHP `echo`
 - Make the plugin compatible with the Content Security Policy
 
+### Fixed
+
+- Alerts of a child entity are displayed on the central page, the helpdesk, the service catalog and above the ticket list
+
 ## [1.15.1] - 2026-11-05
 
 ### Added
