@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 - Alerts of a child entity are displayed on the central page, the helpdesk, the service catalog and above the ticket list
 - Login form shifted to the left when no alert is displayed on the login page
+- Alert preview not displayed when the message is long (HTTP 414 "Request-URI Too Long")
 
 ## [1.15.1] - 2026-11-05
 
