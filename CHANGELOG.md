@@ -23,9 +23,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ### Fixed
 
 - Fix alerts left in a deleted entity: declare their entity relation so it is checked and replaced on entity deletion
-
-### Fixed
-
 - Faster display of pages showing alerts (ticket form, central page, ticket list) when many alerts exist
 - Faster display of the alert targets tab
 - Closing an alert sent one request per tab previously opened on the page
