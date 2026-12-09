@@ -41,9 +41,10 @@ function newsInitAlertForm(root) {
             // Send tinymce content to the forms textarea
             tinyMCE.triggerSave();
 
+            // Fields are posted: a long message in the query string would exceed the URL limit (HTTP 414)
             $(".alert-preview").load(
                 previewUrl,
-                $fields.find(':input').serialize()
+                $fields.find(':input').serializeArray()
             );
         };
 

@@ -209,6 +209,34 @@ class PluginNewsDisplayTest extends DbTestCase
         $this->assertCount(1, $crawler->filter('.ti-calendar-event'));
     }
 
+    public function testPreviewIsRenderedFromPostedFields(): void
+    {
+        $this->login('glpi');
+
+        // A long message would exceed the server URL limit (HTTP 414) if sent in a GET query string
+        $message = '<p>' . str_repeat('Long preview message. ', 500) . '</p>';
+        $_GET    = [];
+        $_POST   = [
+            'name'             => 'Previewed alert',
+            'message'          => $message,
+            'is_close_allowed' => 1,
+            'type'             => PluginNewsAlert::GENERAL,
+            'size'             => 'big',
+            'icon'             => 'alert-triangle',
+            'display_dates'    => 0,
+            'background_color' => 'white',
+            'text_color'       => 'cyan',
+            'emphasis_color'   => 'red',
+        ];
+
+        ob_start();
+        include dirname(__DIR__, 2) . '/ajax/alert_preview.php';
+        $output = (string) ob_get_clean();
+
+        $this->assertStringContainsString('Previewed alert', $output);
+        $this->assertStringContainsString($message, $output);
+    }
+
     public function testTargetDropdownByType(): void
     {
         $this->login('glpi');
