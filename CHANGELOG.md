@@ -22,9 +22,16 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 
+<<<<<<< HEAD
 - Alerts of a child entity are displayed on the central page, the helpdesk, the service catalog and above the ticket list
 - Login form shifted to the left when no alert is displayed on the login page
 - Alert preview not displayed when the message is long (HTTP 414 "Request-URI Too Long")
+=======
+- Fix alerts left in a deleted entity: declare their entity relation so it is checked and replaced on entity deletion
+- Faster display of pages showing alerts (ticket form, central page, ticket list) when many alerts exist
+- Faster display of the alert targets tab
+- Closing an alert sent one request per tab previously opened on the page
+>>>>>>> 2b10633 ([Perf] Fix slow display of pages showing alerts when many alerts exist (#253))
 
 ## [1.15.1] - 2026-11-05
 
