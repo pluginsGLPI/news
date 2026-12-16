@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [UNRELEASED]
+
+### Fixed
+
+- Login page: the close button of an alert no longer covers the show / hide button, both are side by side on the title line, spaced and with larger click areas
+
 ## [1.15.2] - 2026-12-11
 
 ### Added

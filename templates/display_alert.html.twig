@@ -41,9 +41,12 @@
 {% if has_dark_text %}
     {% set color_class = color_class ~ ' plugin_news_alert-dark-text' %}
 {% endif %}
+{% set close_class = is_important and color != 'white' and not has_dark_text ? 'btn-close-white' : '' %}
+{# On the login page, the close button sits next to the toggle, on the title line (see styles.css) #}
+{% set close_in_title = can_close and show_only_login_alerts %}
 
 <div class="plugin_news_alert {{ size }} {{ show_only_login_alerts ? 'expanded' : '' }}" data-id="{{ alert_fields.id|default(0) }}">
-    <div class="alert {{ color_class }} {{ is_important ? 'alert-important' : '' }} {{ can_close ? 'alert-dismissible' : '' }}" role="alert">
+    <div class="alert {{ color_class }} {{ is_important ? 'alert-important' : '' }} {{ can_close and not close_in_title ? 'alert-dismissible' : '' }}" role="alert">
         <div class="d-flex flex-grow-1 overflow-hidden">
             {% if alert_fields.icon is not empty %}
                 <div class="me-2">
@@ -51,12 +54,17 @@
                 </div>
             {% endif %}
             <div class="flex-grow-1 overflow-hidden">
-                <h4 class="alert-title d-flex align-items-center">
-                    <span>{{ alert_fields.name }}</span>
+                <h4 class="alert-title d-flex align-items-start">
+                    <span class="flex-grow-1">{{ alert_fields.name }}</span>
                     {% if show_only_login_alerts %}
-                        <button type="button" class="plugin_news_alert-toggle border-0 bg-transparent p-0 ms-auto" aria-label="{{ __('Show / hide', 'news') }}">
-                            <i class="ti ti-chevron-down"></i>
-                        </button>
+                        <span class="plugin_news_alert-actions">
+                            <button type="button" class="plugin_news_alert-toggle border-0 bg-transparent p-0" aria-label="{{ __('Show / hide', 'news') }}">
+                                <i class="ti ti-chevron-down"></i>
+                            </button>
+                            {% if close_in_title %}
+                                <button type="button" class="btn-close {{ close_class }}" aria-label="{{ __('Close') }}" data-bs-dismiss="alert"></button>
+                            {% endif %}
+                        </span>
                     {% endif %}
                 </h4>
                 {% if alert_fields.display_dates and (alert_fields.date_start is not empty or alert_fields.date_end is not empty) %}
@@ -74,8 +82,8 @@
                 </div>
             </div>
         </div>
-        {% if can_close %}
-            <a class="btn-close {{ is_important and color != 'white' and not has_dark_text ? 'btn-close-white' : '' }}" aria-label="{{ __('Close') }}" data-bs-dismiss="alert"></a>
+        {% if can_close and not close_in_title %}
+            <a class="btn-close {{ close_class }}" aria-label="{{ __('Close') }}" data-bs-dismiss="alert"></a>
         {% endif %}
     </div>
 </div>
