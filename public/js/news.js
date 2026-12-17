@@ -27,7 +27,9 @@
  */
 
 pluginNewsCloseAlerts = function() {
-    $(document).on("mousedown", ".plugin_news_alert .alert [data-bs-dismiss=alert]", function() {
+    // Only the <a> close button (authenticated pages): the login page one is a <button>,
+    // closed client side only, as hide_alert.php requires a session.
+    $(document).on("mousedown", ".plugin_news_alert .alert a[data-bs-dismiss=alert]", function() {
         var alert = $(this).closest(".plugin_news_alert");
         var id    = alert.attr('data-id');
         var a_url = CFG_GLPI.root_doc+"/plugins/news/ajax";
