@@ -161,10 +161,11 @@ class PluginNewsDisplayTest extends DbTestCase
 
     /**
      * @param array<string, mixed> $alert_fields
+     * @param array<string, mixed> $params       Template parameters overriding the defaults
      */
-    private function renderAlert(array $alert_fields): Crawler
+    private function renderAlert(array $alert_fields, array $params = []): Crawler
     {
-        return new Crawler(TemplateRenderer::getInstance()->render('@news/display_alert.html.twig', [
+        return new Crawler(TemplateRenderer::getInstance()->render('@news/display_alert.html.twig', $params + [
             'alert_fields'           => $alert_fields + [
                 'id'            => 1,
                 'name'          => 'Alert',
@@ -207,6 +208,30 @@ class PluginNewsDisplayTest extends DbTestCase
 
         $crawler = $this->renderAlert(['emphasis_color' => 'blue', 'display_dates' => 1, 'date_start' => '2026-11-19 09:00:00']);
         $this->assertCount(1, $crawler->filter('.ti-calendar-event'));
+    }
+
+    public function testLoginAlertCloseButtonIsNextToToggle(): void
+    {
+        // Login page: toggle and close buttons side by side on the title line
+        $crawler = $this->renderAlert(['emphasis_color' => 'blue']);
+        $actions = $crawler->filter('h4.alert-title .plugin_news_alert-actions');
+        $this->assertCount(1, $actions);
+        $this->assertCount(1, $actions->filter('button.plugin_news_alert-toggle'));
+        $this->assertCount(1, $actions->filter('button.btn-close[type="button"][data-bs-dismiss="alert"][aria-label]'));
+        // Only one close button, and no corner position reserved for it
+        $this->assertCount(1, $crawler->filter('.btn-close'));
+        $this->assertStringNotContainsString('alert-dismissible', $crawler->filter('.alert')->attr('class') ?? '');
+
+        // Login alert that can't be closed: toggle only
+        $crawler = $this->renderAlert(['emphasis_color' => 'blue'], ['can_close' => false]);
+        $this->assertCount(1, $crawler->filter('.plugin_news_alert-actions button.plugin_news_alert-toggle'));
+        $this->assertCount(0, $crawler->filter('.btn-close'));
+
+        // Other pages: no toggle, close button kept in the alert corner
+        $crawler = $this->renderAlert(['emphasis_color' => 'blue'], ['show_only_login_alerts' => false]);
+        $this->assertCount(0, $crawler->filter('.plugin_news_alert-actions'));
+        $this->assertCount(1, $crawler->filter('.alert > a.btn-close[data-bs-dismiss="alert"]'));
+        $this->assertStringContainsString('alert-dismissible', $crawler->filter('.alert')->attr('class') ?? '');
     }
 
     public function testPreviewIsRenderedFromPostedFields(): void

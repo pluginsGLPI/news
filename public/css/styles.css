@@ -164,8 +164,6 @@
 }
 
 .page-anonymous .plugin_news_alert-login .btn-close {
-   top: .45rem;
-   right: .45rem;
    opacity: .55;
 }
 
@@ -185,6 +183,41 @@
 
 .expanded .plugin_news_alert-toggle .ti {
    transform: rotate(180deg);
+}
+
+/* Login page: toggle and close buttons side by side on the title line, spaced to be clicked separately */
+.plugin_news_alert-actions {
+   display: flex;
+   flex-shrink: 0;
+   gap: .5rem;
+   margin-inline-start: .5rem;
+}
+
+.plugin_news_alert-actions .plugin_news_alert-toggle,
+.plugin_news_alert-actions .btn-close {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   width: 2rem;
+   height: 2rem;
+   padding: 0;
+   margin: 0;
+   border-radius: var(--tblr-border-radius);
+}
+
+/* The close button is no longer in the alert corner */
+.plugin_news_alert-actions .btn-close {
+   position: static;
+   background-size: .75rem;
+}
+
+/* Touch screens: larger targets */
+@media (pointer: coarse) {
+   .plugin_news_alert-actions .plugin_news_alert-toggle,
+   .plugin_news_alert-actions .btn-close {
+      width: 2.75rem;
+      height: 2.75rem;
+   }
 }
 
 .plugin_news_alert-container:empty {
