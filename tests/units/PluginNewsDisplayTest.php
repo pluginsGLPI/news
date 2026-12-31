@@ -135,10 +135,11 @@ class PluginNewsDisplayTest extends DbTestCase
 
     /**
      * @param array<string, mixed> $alert_fields
+     * @param array<string, mixed> $params       Template parameters overriding the defaults
      */
-    private function renderAlert(array $alert_fields): Crawler
+    private function renderAlert(array $alert_fields, array $params = []): Crawler
     {
-        return new Crawler(TemplateRenderer::getInstance()->render('@news/display_alert.html.twig', [
+        return new Crawler(TemplateRenderer::getInstance()->render('@news/display_alert.html.twig', $params + [
             'alert_fields'           => $alert_fields + [
                 'id'            => 1,
                 'name'          => 'Alert',
@@ -181,6 +182,27 @@ class PluginNewsDisplayTest extends DbTestCase
 
         $crawler = $this->renderAlert(['emphasis_color' => 'blue', 'display_dates' => 1, 'date_start' => '2026-11-19 09:00:00']);
         $this->assertCount(1, $crawler->filter('.ti-calendar-event'));
+    }
+
+    public function testLoginAlertCloseButtonDoesNotCallTheServer(): void
+    {
+        // news.js calls hide_alert.php when an <a> close button is clicked. This script requires a session:
+        // without one, GLPI destroys the session and the CSRF token of the login form with it.
+        $js_selector = '.plugin_news_alert .alert a[data-bs-dismiss=alert]';
+
+        // Login page: closed on client side only
+        $crawler = $this->renderAlert(['emphasis_color' => 'blue']);
+        $this->assertCount(0, $crawler->filter($js_selector));
+        $this->assertCount(1, $crawler->filter('.alert > button.btn-close[type="button"][data-bs-dismiss="alert"][aria-label]'));
+
+        // Other pages: the closed alert is saved for the user
+        $crawler = $this->renderAlert(['emphasis_color' => 'blue'], ['show_only_login_alerts' => false]);
+        $this->assertCount(1, $crawler->filter($js_selector));
+        $this->assertCount(1, $crawler->filter('.btn-close'));
+
+        // Alert that can't be closed
+        $crawler = $this->renderAlert(['emphasis_color' => 'blue'], ['can_close' => false]);
+        $this->assertCount(0, $crawler->filter('.btn-close'));
     }
 
     public function testTargetDropdownByType(): void

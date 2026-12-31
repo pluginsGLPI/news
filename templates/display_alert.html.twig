@@ -75,7 +75,12 @@
             </div>
         </div>
         {% if can_close %}
-            <a class="btn-close {{ is_important and color != 'white' and not has_dark_text ? 'btn-close-white' : '' }}" aria-label="{{ __('Close') }}" data-bs-dismiss="alert"></a>
+            {# Login page: a <button> is not matched by news.js, so hide_alert.php (session required) is not called #}
+            {% if show_only_login_alerts %}
+                <button type="button" class="btn-close {{ is_important and color != 'white' and not has_dark_text ? 'btn-close-white' : '' }}" aria-label="{{ __('Close') }}" data-bs-dismiss="alert"></button>
+            {% else %}
+                <a class="btn-close {{ is_important and color != 'white' and not has_dark_text ? 'btn-close-white' : '' }}" aria-label="{{ __('Close') }}" data-bs-dismiss="alert"></a>
+            {% endif %}
         {% endif %}
     </div>
 </div>
