@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [UNRELEASED]
+
+### Fixed
+
+- Login page: closing an alert no longer makes the next login attempt fail
+
 ## [1.14.4] - 2026-12-11
 
 ### Added
