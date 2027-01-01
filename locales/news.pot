@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 03:52+0000\n"
+"POT-Creation-Date: 2027-01-01 05:17+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,10 +17,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
-
-#: templates/alerts.html.twig
-msgid "You have hidden alerts valid for current date"
-msgstr ""
 
 #: templates/display_alert.html.twig
 msgid "Show / hide"
@@ -106,11 +102,6 @@ msgstr ""
 msgid "Preview"
 msgstr ""
 
-#: templates/profile.html.twig
-msgctxt "button"
-msgid "Save"
-msgstr ""
-
 #: templates/target_dropdown.html.twig inc/alert_target.class.php:83
 #: inc/alert_target.class.php:131
 msgid "All"
@@ -119,6 +110,14 @@ msgstr ""
 #: templates/target_dropdown.html.twig
 msgctxt "button"
 msgid "Add"
+msgstr ""
+
+#: templates/alerts.html.twig
+msgid "You have hidden alerts valid for current date"
+msgstr ""
+
+#: templates/components/news_fields_macros.html.twig
+msgid "No icon"
 msgstr ""
 
 #: templates/alert_targets.html.twig
@@ -138,12 +137,13 @@ msgctxt "button"
 msgid "Delete permanently"
 msgstr ""
 
-#: templates/components/news_fields_macros.html.twig
-msgid "No icon"
+#: templates/profile.html.twig
+msgctxt "button"
+msgid "Save"
 msgstr ""
 
-#: inc/alert.class.php:84 setup.php:87 front/alert.form.php:111
-#: front/alert.php:34 front/hidden_alerts.php:34 front/hidden_alerts.php:37
+#: setup.php:87 inc/alert.class.php:84 front/alert.form.php:111
+#: front/hidden_alerts.php:34 front/hidden_alerts.php:37 front/alert.php:34
 msgid "Alerts"
 msgstr ""
 

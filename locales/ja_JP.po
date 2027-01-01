@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GLPI Plugin - News\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 13:35+0000\n"
+"POT-Creation-Date: 2027-01-01 05:17+0000\n"
 "PO-Revision-Date: 2015-09-18 13:33+0000\n"
 "Last-Translator: Daisuke INOUE, 2023-2024\n"
 "Language-Team: Japanese (Japan) (http://app.transifex.com/teclib/glpi-plugin-news/language/ja_JP/)\n"
@@ -18,10 +18,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: ja_JP\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-
-#: templates/alerts.html.twig
-msgid "You have hidden alerts valid for current date"
-msgstr "本日時点で有効なアラートが非表示になっています"
 
 #: templates/display_alert.html.twig
 msgid "Show / hide"
@@ -107,11 +103,6 @@ msgstr ""
 msgid "Preview"
 msgstr "プレビュー"
 
-#: templates/profile.html.twig
-msgctxt "button"
-msgid "Save"
-msgstr "保存"
-
 #: templates/target_dropdown.html.twig inc/alert_target.class.php:83
 #: inc/alert_target.class.php:131
 msgid "All"
@@ -121,6 +112,14 @@ msgstr "すべて"
 msgctxt "button"
 msgid "Add"
 msgstr "追加"
+
+#: templates/alerts.html.twig
+msgid "You have hidden alerts valid for current date"
+msgstr "本日時点で有効なアラートが非表示になっています"
+
+#: templates/components/news_fields_macros.html.twig
+msgid "No icon"
+msgstr "アイコンなし"
 
 #: templates/alert_targets.html.twig
 msgid "Add a target"
@@ -139,12 +138,13 @@ msgctxt "button"
 msgid "Delete permanently"
 msgstr "完全に削除"
 
-#: templates/components/news_fields_macros.html.twig
-msgid "No icon"
-msgstr "アイコンなし"
+#: templates/profile.html.twig
+msgctxt "button"
+msgid "Save"
+msgstr "保存"
 
-#: inc/alert.class.php:84 setup.php:87 front/alert.form.php:111
-#: front/alert.php:34 front/hidden_alerts.php:34 front/hidden_alerts.php:37
+#: setup.php:87 inc/alert.class.php:84 front/alert.form.php:111
+#: front/hidden_alerts.php:34 front/hidden_alerts.php:37 front/alert.php:34
 msgid "Alerts"
 msgstr "アラート"
 

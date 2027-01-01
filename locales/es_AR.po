@@ -3,14 +3,15 @@
 # This file is distributed under the same license as the PACKAGE package.
 # 
 # Translators:
+# Alan Lehoux, 2026
 # Alan Lehoux, 2025-2026
 msgid ""
 msgstr ""
 "Project-Id-Version: GLPI Plugin - News\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 13:35+0000\n"
+"POT-Creation-Date: 2027-01-01 05:17+0000\n"
 "PO-Revision-Date: 2015-09-18 13:33+0000\n"
-"Last-Translator: Alan Lehoux, 2025-2026\n"
+"Last-Translator: Alan Lehoux, 2026\n"
 "Language-Team: Spanish (Argentina) (http://app.transifex.com/teclib/glpi-plugin-news/language/es_AR/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,13 +19,9 @@ msgstr ""
 "Language: es_AR\n"
 "Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
 
-#: templates/alerts.html.twig
-msgid "You have hidden alerts valid for current date"
-msgstr "Tenés alertas ocultas válidas para la fecha actual"
-
 #: templates/display_alert.html.twig
 msgid "Show / hide"
-msgstr ""
+msgstr "Mostrar / ocultar"
 
 #: templates/alert_form.html.twig inc/alert.class.php:108
 msgid "Name"
@@ -92,24 +89,19 @@ msgstr "Mostrar fechas"
 
 #: templates/alert_form.html.twig
 msgid "Color"
-msgstr ""
+msgstr "Color"
 
 #: templates/alert_form.html.twig
 msgid "Important"
-msgstr ""
+msgstr "Importante"
 
 #: templates/alert_form.html.twig
 msgid "Important alerts are displayed with a filled background."
-msgstr ""
+msgstr "Las alertas importantes se muestran con fondo relleno."
 
 #: templates/alert_form.html.twig
 msgid "Preview"
 msgstr "Vista previa"
-
-#: templates/profile.html.twig
-msgctxt "button"
-msgid "Save"
-msgstr "Guardar"
 
 #: templates/target_dropdown.html.twig inc/alert_target.class.php:83
 #: inc/alert_target.class.php:131
@@ -120,6 +112,14 @@ msgstr "Todos"
 msgctxt "button"
 msgid "Add"
 msgstr "Agregar"
+
+#: templates/alerts.html.twig
+msgid "You have hidden alerts valid for current date"
+msgstr "Tenés alertas ocultas válidas para la fecha actual"
+
+#: templates/components/news_fields_macros.html.twig
+msgid "No icon"
+msgstr "Sin ícono"
 
 #: templates/alert_targets.html.twig
 msgid "Add a target"
@@ -138,12 +138,13 @@ msgctxt "button"
 msgid "Delete permanently"
 msgstr "Eliminar permanentemente"
 
-#: templates/components/news_fields_macros.html.twig
-msgid "No icon"
-msgstr "Sin ícono"
+#: templates/profile.html.twig
+msgctxt "button"
+msgid "Save"
+msgstr "Guardar"
 
-#: inc/alert.class.php:84 setup.php:87 front/alert.form.php:111
-#: front/alert.php:34 front/hidden_alerts.php:34 front/hidden_alerts.php:37
+#: setup.php:87 inc/alert.class.php:84 front/alert.form.php:111
+#: front/hidden_alerts.php:34 front/hidden_alerts.php:37 front/alert.php:34
 msgid "Alerts"
 msgstr "Alertas"
 

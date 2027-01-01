@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GLPI Plugin - News\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 13:35+0000\n"
+"POT-Creation-Date: 2027-01-01 05:17+0000\n"
 "PO-Revision-Date: 2015-09-18 13:33+0000\n"
 "Last-Translator: EpicIT33, 2026\n"
 "Language-Team: French (France) (http://app.transifex.com/teclib/glpi-plugin-news/language/fr_FR/)\n"
@@ -20,10 +20,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: fr_FR\n"
 "Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
-
-#: templates/alerts.html.twig
-msgid "You have hidden alerts valid for current date"
-msgstr "Vous avez des alertes cachées valides pour la date courante"
 
 #: templates/display_alert.html.twig
 msgid "Show / hide"
@@ -109,11 +105,6 @@ msgstr ""
 msgid "Preview"
 msgstr "Prévisualisation"
 
-#: templates/profile.html.twig
-msgctxt "button"
-msgid "Save"
-msgstr "Enregistrer"
-
 #: templates/target_dropdown.html.twig inc/alert_target.class.php:83
 #: inc/alert_target.class.php:131
 msgid "All"
@@ -123,6 +114,14 @@ msgstr "Tous"
 msgctxt "button"
 msgid "Add"
 msgstr "Ajouter"
+
+#: templates/alerts.html.twig
+msgid "You have hidden alerts valid for current date"
+msgstr "Vous avez des alertes cachées valides pour la date courante"
+
+#: templates/components/news_fields_macros.html.twig
+msgid "No icon"
+msgstr "Pas d'icone"
 
 #: templates/alert_targets.html.twig
 msgid "Add a target"
@@ -141,12 +140,13 @@ msgctxt "button"
 msgid "Delete permanently"
 msgstr "Supprimer définitivement"
 
-#: templates/components/news_fields_macros.html.twig
-msgid "No icon"
-msgstr "Pas d'icone"
+#: templates/profile.html.twig
+msgctxt "button"
+msgid "Save"
+msgstr "Enregistrer"
 
-#: inc/alert.class.php:84 setup.php:87 front/alert.form.php:111
-#: front/alert.php:34 front/hidden_alerts.php:34 front/hidden_alerts.php:37
+#: setup.php:87 inc/alert.class.php:84 front/alert.form.php:111
+#: front/hidden_alerts.php:34 front/hidden_alerts.php:37 front/alert.php:34
 msgid "Alerts"
 msgstr "Alertes"
 
