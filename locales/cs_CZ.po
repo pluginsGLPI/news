@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GLPI Plugin - News\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 13:35+0000\n"
+"POT-Creation-Date: 2027-01-01 05:17+0000\n"
 "PO-Revision-Date: 2015-09-18 13:33+0000\n"
 "Last-Translator: David Štěpán <stepand@tiscali.cz>, 2024\n"
 "Language-Team: Czech (Czech Republic) (http://app.transifex.com/teclib/glpi-plugin-news/language/cs_CZ/)\n"
@@ -18,10 +18,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: cs_CZ\n"
 "Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n >= 2 && n <= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;\n"
-
-#: templates/alerts.html.twig
-msgid "You have hidden alerts valid for current date"
-msgstr "Máte skrytá upozornění platná pro aktuální datum"
 
 #: templates/display_alert.html.twig
 msgid "Show / hide"
@@ -107,11 +103,6 @@ msgstr ""
 msgid "Preview"
 msgstr "Náhled"
 
-#: templates/profile.html.twig
-msgctxt "button"
-msgid "Save"
-msgstr "Uložit"
-
 #: templates/target_dropdown.html.twig inc/alert_target.class.php:83
 #: inc/alert_target.class.php:131
 msgid "All"
@@ -121,6 +112,14 @@ msgstr "Vše"
 msgctxt "button"
 msgid "Add"
 msgstr "Přidat"
+
+#: templates/alerts.html.twig
+msgid "You have hidden alerts valid for current date"
+msgstr "Máte skrytá upozornění platná pro aktuální datum"
+
+#: templates/components/news_fields_macros.html.twig
+msgid "No icon"
+msgstr "Žádná ikona"
 
 #: templates/alert_targets.html.twig
 msgid "Add a target"
@@ -139,12 +138,13 @@ msgctxt "button"
 msgid "Delete permanently"
 msgstr "Trvale odstranit"
 
-#: templates/components/news_fields_macros.html.twig
-msgid "No icon"
-msgstr "Žádná ikona"
+#: templates/profile.html.twig
+msgctxt "button"
+msgid "Save"
+msgstr "Uložit"
 
-#: inc/alert.class.php:84 setup.php:87 front/alert.form.php:111
-#: front/alert.php:34 front/hidden_alerts.php:34 front/hidden_alerts.php:37
+#: setup.php:87 inc/alert.class.php:84 front/alert.form.php:111
+#: front/hidden_alerts.php:34 front/hidden_alerts.php:37 front/alert.php:34
 msgid "Alerts"
 msgstr "Upozornění"
 

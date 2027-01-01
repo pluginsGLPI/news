@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GLPI Plugin - News\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 13:35+0000\n"
+"POT-Creation-Date: 2027-01-01 05:17+0000\n"
 "PO-Revision-Date: 2015-09-18 13:33+0000\n"
 "Last-Translator: Pawel W, 2026\n"
 "Language-Team: Polish (Poland) (http://app.transifex.com/teclib/glpi-plugin-news/language/pl_PL/)\n"
@@ -18,10 +18,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: pl_PL\n"
 "Plural-Forms: nplurals=4; plural=(n==1 ? 0 : (n%10>=2 && n%10<=4) && (n%100<12 || n%100>14) ? 1 : n!=1 && (n%10>=0 && n%10<=1) || (n%10>=5 && n%10<=9) || (n%100>=12 && n%100<=14) ? 2 : 3);\n"
-
-#: templates/alerts.html.twig
-msgid "You have hidden alerts valid for current date"
-msgstr "Masz ukryte powiadomienia dla bieżącej daty"
 
 #: templates/display_alert.html.twig
 msgid "Show / hide"
@@ -107,11 +103,6 @@ msgstr ""
 msgid "Preview"
 msgstr "Podgląd"
 
-#: templates/profile.html.twig
-msgctxt "button"
-msgid "Save"
-msgstr "Zapisz"
-
 #: templates/target_dropdown.html.twig inc/alert_target.class.php:83
 #: inc/alert_target.class.php:131
 msgid "All"
@@ -121,6 +112,14 @@ msgstr "Wszystkie"
 msgctxt "button"
 msgid "Add"
 msgstr "Dodaj"
+
+#: templates/alerts.html.twig
+msgid "You have hidden alerts valid for current date"
+msgstr "Masz ukryte powiadomienia dla bieżącej daty"
+
+#: templates/components/news_fields_macros.html.twig
+msgid "No icon"
+msgstr "Brak ikony"
 
 #: templates/alert_targets.html.twig
 msgid "Add a target"
@@ -139,12 +138,13 @@ msgctxt "button"
 msgid "Delete permanently"
 msgstr "Skasuj trwale"
 
-#: templates/components/news_fields_macros.html.twig
-msgid "No icon"
-msgstr "Brak ikony"
+#: templates/profile.html.twig
+msgctxt "button"
+msgid "Save"
+msgstr "Zapisz"
 
-#: inc/alert.class.php:84 setup.php:87 front/alert.form.php:111
-#: front/alert.php:34 front/hidden_alerts.php:34 front/hidden_alerts.php:37
+#: setup.php:87 inc/alert.class.php:84 front/alert.form.php:111
+#: front/hidden_alerts.php:34 front/hidden_alerts.php:37 front/alert.php:34
 msgid "Alerts"
 msgstr "Powiadomienia"
 

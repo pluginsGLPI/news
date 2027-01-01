@@ -1,14 +1,14 @@
 # English translations for PACKAGE package.
-# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# Copyright (C) 2027 THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# Automatically generated, 2026.
+# Automatically generated, 2027.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 03:52+0000\n"
-"PO-Revision-Date: 2026-12-18 03:52+0000\n"
+"POT-Creation-Date: 2027-01-01 05:17+0000\n"
+"PO-Revision-Date: 2027-01-01 05:17+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: en_GB\n"
@@ -16,10 +16,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
-#: templates/alerts.html.twig
-msgid "You have hidden alerts valid for current date"
-msgstr "You have hidden alerts valid for current date"
 
 #: templates/display_alert.html.twig
 msgid "Show / hide"
@@ -105,11 +101,6 @@ msgstr "Important alerts are displayed with a filled background."
 msgid "Preview"
 msgstr "Preview"
 
-#: templates/profile.html.twig
-msgctxt "button"
-msgid "Save"
-msgstr "Save"
-
 #: templates/target_dropdown.html.twig inc/alert_target.class.php:83
 #: inc/alert_target.class.php:131
 msgid "All"
@@ -119,6 +110,14 @@ msgstr "All"
 msgctxt "button"
 msgid "Add"
 msgstr "Add"
+
+#: templates/alerts.html.twig
+msgid "You have hidden alerts valid for current date"
+msgstr "You have hidden alerts valid for current date"
+
+#: templates/components/news_fields_macros.html.twig
+msgid "No icon"
+msgstr "No icon"
 
 #: templates/alert_targets.html.twig
 msgid "Add a target"
@@ -137,12 +136,13 @@ msgctxt "button"
 msgid "Delete permanently"
 msgstr "Delete permanently"
 
-#: templates/components/news_fields_macros.html.twig
-msgid "No icon"
-msgstr "No icon"
+#: templates/profile.html.twig
+msgctxt "button"
+msgid "Save"
+msgstr "Save"
 
-#: inc/alert.class.php:84 setup.php:87 front/alert.form.php:111
-#: front/alert.php:34 front/hidden_alerts.php:34 front/hidden_alerts.php:37
+#: setup.php:87 inc/alert.class.php:84 front/alert.form.php:111
+#: front/hidden_alerts.php:34 front/hidden_alerts.php:37 front/alert.php:34
 msgid "Alerts"
 msgstr "Alerts"
 
